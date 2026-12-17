@@ -2,11 +2,9 @@
 
 One DOS program, `ATW.EXE`, 63,350 bytes. The picture and the music are both made by the code in it; no recording and no video is stored in the file or in this repository.
 
-https://github.com/olaugh/around-the-world-64k/raw/main/atw-dosbox.mp4
+[![The intro running in DOSBox-X: click for the full capture with sound](preview.gif)](atw-dosbox.mp4)
 
-[![The intro running in DOSBox-X](poster.png)](atw-dosbox.mp4)
-
-The video is a capture from DOSBox-X: the directory listing, the intro from start to finish with the sound it plays through the emulated Sound Blaster 16, and the prompt again. If no player shows above, click the picture.
+**[Watch the full capture with sound](atw-dosbox.mp4)** (4 min 16 s). It is a recording from DOSBox-X: the directory listing, the intro from start to finish with the sound it plays through the emulated Sound Blaster 16, and the prompt again. The picture above is a silent excerpt.
 
 ## Running it
 
