@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Around the World · a 64K intro for MS-DOS</title>
+<link rel="stylesheet" href="https://v8.js-dos.com/latest/js-dos.css">
+<script src="https://v8.js-dos.com/latest/js-dos.js"></script>
+<style>
+  :root { --bg: #0b0b10; --fg: #e8e6f0; --dim: #9a97a8; --line: #2a2933; --ok: #5fd38a; --bad: #ff6b6b; --accent: #ff4fbf; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: 0.02em; }
+  p { margin: 8px 0; color: var(--dim); }
+  p strong { color: var(--fg); font-weight: 600; }
+  #dos { width: 100%; aspect-ratio: 4 / 3; background: #000; border: 1px solid var(--line); margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 4px; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--dim); font-weight: 400; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); }
+  a { color: var(--accent); }
+  h2 { font-size: 16px; margin: 28px 0 4px; color: var(--fg); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Around the World</h1>
+  <p>A 64K intro for MS-DOS: one program file, picture and music both made by the code in it. It runs below in DOSBox, in your browser.</p>
+  <p><strong>Click the screen</strong>, then press a key at the DOS prompt to start. Esc stops it.</p>
+
+  <div id="dos"></div>
+
+  <h2>The disk</h2>
+  <p>This is the one file on drive C: of the machine above. The same listing appears at its DOS prompt, where the extra folder is the emulator's own settings.</p>
+  <table>
+    <thead><tr><th>File</th><th class="n">Bytes</th><th class="n">Limit</th><th class="n">To spare</th></tr></thead>
+    <tbody><tr>
+      <td><a href="ATW.EXE" download>ATW.EXE</a></td>
+      <td class="n" id="size">…</td>
+      <td class="n">65,536</td>
+      <td class="n" id="spare">…</td>
+    </tr></tbody>
+  </table>
+  <p>The size is read from the file this page serves, not typed in.</p>
+
+  <h2>What it needs</h2>
+  <p>On a real PC or in DOSBox: a Pentium-class CPU, VGA, 16 MB, and a Sound Blaster 16 at port 220, IRQ 7, high DMA 5. Nothing from the original recording or video is in the file.</p>
+</main>
+<script>
+  Dos(document.getElementById("dos"), { url: "atw.jsdos", autoStart: false });
+  fetch("ATW.EXE").then(r => r.arrayBuffer()).then(b => {
+    const n = b.byteLength, left = 65536 - n, f = x => x.toLocaleString("en-US");
+    document.getElementById("size").textContent = f(n);
+    const s = document.getElementById("spare");
+    s.textContent = left >= 0 ? f(left) : f(-left) + " over";
+    s.className = "n " + (left >= 0 ? "ok" : "bad");
+  }).catch(() => { document.getElementById("size").textContent = "could not read"; });
+</script>
+</body>
+</html>
